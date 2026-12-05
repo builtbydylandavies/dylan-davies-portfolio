@@ -1,1 +1,2 @@
 - [x] Portfolio site (Grade 11)
+- [x] Contact details, smoother hovers, softer cards, separate pages

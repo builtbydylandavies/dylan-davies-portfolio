@@ -19,9 +19,9 @@ export const profile = {
 };
 
 export const contact = {
-  email: "", // e.g. "you@example.com"
-  github: "", // e.g. "https://github.com/username"
-  linkedin: "", // optional
+  email: "dylanmatthewdavies@gmail.com",
+  github: "https://github.com/builtbydylandavies",
+  linkedin: "", // optional — add when ready; hidden while empty
 };
 
 export type Certification = {

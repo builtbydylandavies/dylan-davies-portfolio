@@ -1,47 +1,60 @@
+import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUpRight, Award, Github, Linkedin, Mail, Menu, X, FileText, ShieldCheck, FolderGit2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { profile, contact, certifications, projects, skills, achievements, type Project } from "@/content/portfolio";
 
-const NAV = [
-  ["home", "Home"], ["about", "About"], ["certifications", "Certifications"],
-  ["projects", "Projects"], ["skills", "Skills"], ["contact", "Contact"],
-] as const;
+type NavItem = { id: string; label: string; page?: "/certifications" | "/projects" | "/skills" };
+const NAV: NavItem[] = [
+  { id: "home", label: "Home" }, { id: "about", label: "About" },
+  { id: "certifications", label: "Certifications", page: "/certifications" },
+  { id: "projects", label: "Projects", page: "/projects" },
+  { id: "skills", label: "Skills", page: "/skills" }, { id: "contact", label: "Contact" },
+];
+function NavLink({ item, className, onClick, children }: { item: NavItem; className: string; onClick?: () => void; children: ReactNode }) {
+  return item.page
+    ? <Link to={item.page} className={className} onClick={onClick}>{children}</Link>
+    : <Link to="/" hash={item.id} className={className} onClick={onClick}>{children}</Link>;
+}
 
-function useReveal() {
+export function useReveal() {
+  const { pathname } = useLocation();
   useEffect(() => {
     const els = document.querySelectorAll(".reveal");
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("is-visible")), { threshold: 0.12 });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
 }
 
-function Nav() {
+export function Nav() {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
+      if (pathname !== "/") { setActive(pathname.slice(1)); return; }
       let cur = "home";
-      for (const [id] of NAV) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < 160) cur = id; }
+      for (const { id } of NAV) { if (id === "certifications" || id === "projects" || id === "skills") continue; const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < 160) cur = id; }
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 40) cur = "contact";
       setActive(cur);
     };
     onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open ? "glass border-b" : "border-b border-transparent"}`}>
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a href="#home" className="font-mono text-sm tracking-[0.3em] text-foreground">D<span className="text-crimson">/</span>D</a>
+        <Link to="/" className="font-mono text-sm tracking-[0.3em] text-foreground">D<span className="text-crimson">/</span>D</Link>
         <ul className="hidden items-center gap-1 md:flex">
-          {NAV.map(([id, label]) => (
-            <li key={id}>
-              <a href={`#${id}`} className={`relative px-3 py-2 text-sm transition-colors hover:text-foreground ${active === id ? "text-foreground" : "text-muted-foreground"}`}>
-                {label}
-                <span className={`absolute inset-x-3 -bottom-0.5 h-px bg-crimson transition-transform duration-300 origin-left ${active === id ? "scale-x-100" : "scale-x-0"}`} />
-              </a>
+          {NAV.map((item) => (
+            <li key={item.id}>
+              <NavLink item={item} className={`relative rounded-full px-3.5 py-2 text-sm hover:bg-foreground/5 hover:text-foreground ${active === item.id ? "text-foreground" : "text-muted-foreground"}`}>
+                {item.label}
+                <span className={`absolute inset-x-4 -bottom-0.5 h-px bg-crimson transition-transform duration-700 origin-left ${active === item.id ? "scale-x-100" : "scale-x-0"}`} />
+              </NavLink>
             </li>
           ))}
         </ul>
@@ -51,9 +64,9 @@ function Nav() {
       </nav>
       {open && (
         <ul className="md:hidden border-t px-6 pb-6 pt-2">
-          {NAV.map(([id, label], i) => (
-            <li key={id}><a href={`#${id}`} onClick={() => setOpen(false)} className="flex items-baseline gap-4 border-b py-4 text-lg text-foreground">
-              <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>{label}</a></li>
+          {NAV.map((item, i) => (
+            <li key={item.id}><NavLink item={item} onClick={() => setOpen(false)} className="flex items-baseline gap-4 border-b py-4 text-lg text-foreground">
+              <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>{item.label}</NavLink></li>
           ))}
         </ul>
       )}
@@ -61,16 +74,16 @@ function Nav() {
   );
 }
 
-function Section({ id, index, title, kicker, children }: { id: string; index: string; title: string; kicker?: string; children: ReactNode }) {
+export function Section({ id, index, title, kicker, bare = false, children }: { id: string; index: string; title: string; kicker?: string; bare?: boolean; children: ReactNode }) {
   return (
-    <section id={id} className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-      <div className="reveal mb-14 grid gap-6 md:grid-cols-[180px_1fr]">
+    <section id={id} className={`mx-auto max-w-6xl px-6 ${bare ? "py-14" : "py-24 md:py-32"}`}>
+      {!bare && <div className="reveal mb-14 grid gap-6 md:grid-cols-[180px_1fr]">
         <p className="eyebrow pt-3"><span className="text-crimson">{index}</span> — {id}</p>
         <div>
           <h2 className="font-display text-4xl leading-tight md:text-6xl">{title}</h2>
           {kicker && <p className="mt-4 max-w-xl text-muted-foreground">{kicker}</p>}
         </div>
-      </div>
+      </div>}
       {children}
     </section>
   );
@@ -98,12 +111,12 @@ function Hero() {
         </p>
         <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">{profile.intro}</p>
         <div className="mt-10 flex flex-wrap gap-3">
-          <a href="#projects" className="group inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110">
+          <Link to="/projects" className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 hover:brightness-110">
             View projects <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-          <a href="#certifications" className="inline-flex items-center gap-2 rounded-sm border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-crimson hover:bg-accent">
+          </Link>
+          <Link to="/certifications" className="inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold text-foreground glass hover:-translate-y-0.5 hover:border-crimson/60">
             Certifications
-          </a>
+          </Link>
         </div>
       </div>
       <a href="#about" aria-label="Scroll to About" className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 text-muted-foreground hover:text-foreground">
@@ -137,12 +150,13 @@ function About() {
   );
 }
 
-function Certifications() {
+export function Certifications({ preview = false }: { preview?: boolean }) {
+  const list = preview ? certifications.slice(0, 3) : certifications;
   return (
-    <Section id="certifications" index="02" title="Certifications" kicker="Credentials earned along the way. Entries marked as placeholders are not yet completed.">
+    <Section bare={!preview} id="certifications" index="02" title="Certifications" kicker="Credentials earned along the way. Entries marked as placeholders are not yet completed.">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {certifications.map((c, i) => (
-          <article key={i} className="reveal panel group flex flex-col p-6 hover:-translate-y-1">
+        {list.map((c, i) => (
+          <article key={i} className="reveal panel group flex flex-col p-6 hover:-translate-y-1.5">
             <div className="mb-8 flex items-start justify-between">
               <ShieldCheck className="text-crimson" size={22} strokeWidth={1.5} />
               {c.placeholder && <span className="placeholder-tag">Placeholder</span>}
@@ -160,7 +174,18 @@ function Certifications() {
           </article>
         ))}
       </div>
+      {preview && <SeeAll to="/certifications" label="All certifications" />}
     </Section>
+  );
+}
+
+function SeeAll({ to, label }: { to: "/certifications" | "/projects" | "/skills"; label: string }) {
+  return (
+    <div className="mt-10 flex justify-center">
+      <Link to={to} className="group inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm glass hover:-translate-y-0.5 hover:border-crimson/60">
+        {label} <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </Link>
+    </div>
   );
 }
 
@@ -169,17 +194,18 @@ function LinkOrMuted({ href, icon, children }: { href?: string | undefined; icon
   return <a href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-foreground transition-colors hover:text-crimson">{icon}{children}</a>;
 }
 
-function Projects() {
+export function Projects({ preview = false }: { preview?: boolean }) {
+  const list = preview ? projects.slice(0, 2) : projects;
   const [sel, setSel] = useState<Project | null>(null);
   return (
-    <Section id="projects" index="03" title="Projects" kicker="Independent work, documented honestly. Placeholder slots will be replaced as projects are built.">
+    <Section bare={!preview} id="projects" index="03" title="Projects" kicker="Independent work, documented honestly. Placeholder slots will be replaced as projects are built.">
       <div className="grid gap-5 md:grid-cols-2">
-        {projects.map((p) => (
-          <button key={p.slug} onClick={() => setSel(p)} className="reveal panel group overflow-hidden text-left hover:-translate-y-1">
+        {list.map((p) => (
+          <button key={p.slug} onClick={() => setSel(p)} className="reveal panel group overflow-hidden text-left hover:-translate-y-1.5">
             <div className="relative aspect-[16/9] overflow-hidden border-b bg-background">
-              {p.image ? <img src={p.image} alt={p.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+              {p.image ? <img src={p.image} alt={p.name} className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" loading="lazy" />
                 : <div className="absolute inset-0 grid-lines flex items-center justify-center"><FolderGit2 size={36} strokeWidth={1} className="text-muted-foreground/60" /></div>}
-              <div className="absolute inset-0 bg-accent-gradient opacity-0 mix-blend-soft-light transition-opacity duration-500 group-hover:opacity-60" />
+              <div className="absolute inset-0 bg-accent-gradient opacity-0 mix-blend-soft-light transition-opacity duration-1000 group-hover:opacity-60" />
             </div>
             <div className="p-6">
               <div className="mb-3 flex items-center justify-between gap-3">
@@ -188,14 +214,14 @@ function Projects() {
               </div>
               <h3 className="font-display text-3xl">{p.name}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{p.summary}</p>
-              <div className="mt-5 flex flex-wrap gap-2">{p.tech.map((t) => <span key={t} className="border px-2 py-1 font-mono text-[11px] text-muted-foreground">{t}</span>)}</div>
+              <div className="mt-5 flex flex-wrap gap-2">{p.tech.map((t) => <span key={t} className="chip font-mono text-[11px] text-muted-foreground">{t}</span>)}</div>
               <span className="mt-6 inline-flex items-center gap-1 text-sm text-foreground transition-colors group-hover:text-crimson">View details <ArrowUpRight size={14} /></span>
             </div>
           </button>
         ))}
       </div>
       <Dialog open={!!sel} onOpenChange={(o) => !o && setSel(null)}>
-        <DialogContent className="max-w-2xl border bg-card p-0 overflow-hidden rounded-md">
+        <DialogContent className="max-w-2xl border bg-card p-0 overflow-hidden rounded-2xl">
           {sel && <>
             <div className="relative aspect-[16/7] border-b bg-background">
               {sel.image ? <img src={sel.image} alt={sel.name} className="h-full w-full object-cover" /> : <div className="absolute inset-0 grid-lines" />}
@@ -205,7 +231,7 @@ function Projects() {
               <div className="mb-3 flex gap-3"><span className="eyebrow">{sel.status}</span>{sel.placeholder && <span className="placeholder-tag">Placeholder</span>}</div>
               <DialogTitle className="font-display text-4xl font-normal">{sel.name}</DialogTitle>
               <DialogDescription className="mt-4 text-base leading-relaxed text-muted-foreground">{sel.details}</DialogDescription>
-              <div className="mt-6 flex flex-wrap gap-2">{sel.tech.map((t) => <span key={t} className="border px-2 py-1 font-mono text-xs text-muted-foreground">{t}</span>)}</div>
+              <div className="mt-6 flex flex-wrap gap-2">{sel.tech.map((t) => <span key={t} className="chip font-mono text-xs text-muted-foreground">{t}</span>)}</div>
               <div className="mt-8 flex gap-6 border-t pt-5 text-sm">
                 <LinkOrMuted href={sel.github} icon={<Github size={14} />}>GitHub repository</LinkOrMuted>
                 <LinkOrMuted href={sel.demo} icon={<ArrowUpRight size={14} />}>Live demo</LinkOrMuted>
@@ -214,20 +240,21 @@ function Projects() {
           </>}
         </DialogContent>
       </Dialog>
+      {preview && <SeeAll to="/projects" label="All projects" />}
     </Section>
   );
 }
 
-function Skills() {
+export function Skills({ bare = false }: { bare?: boolean }) {
   return (
-    <Section id="skills" index="04" title="Skills" kicker="What I'm working with — listed without proficiency ratings.">
-      <div className="grid border-t md:grid-cols-2">
+    <Section bare={bare} id="skills" index="04" title="Skills" kicker="What I'm working with — listed without proficiency ratings.">
+      <div className="grid gap-5 md:grid-cols-2">
         {skills.map((s, i) => (
-          <div key={s.category} className={`reveal border-b py-8 md:px-8 ${i % 2 === 0 ? "md:border-r md:pl-0" : ""}`}>
+          <div key={s.category} className="reveal panel p-7">
             <p className="font-mono text-xs text-crimson mb-3">0{i + 1}</p>
             <h3 className="font-display text-2xl mb-5">{s.category}</h3>
             <div className="flex flex-wrap gap-2">
-              {s.items.length ? s.items.map((it) => <span key={it} className="border bg-surface px-3 py-1.5 text-sm transition-colors hover:border-crimson">{it}</span>)
+              {s.items.length ? s.items.map((it) => <span key={it} className="chip text-sm hover:border-crimson/60">{it}</span>)
                 : <span className="placeholder-tag">Skills to be added</span>}
             </div>
           </div>
@@ -252,9 +279,9 @@ function Education() {
         </div>
         <div className="reveal">
           <p className="eyebrow mb-4">Achievements</p>
-          <ul className="border-t">
+          <ul className="space-y-3">
             {achievements.map((a, i) => (
-              <li key={i} className="group grid grid-cols-[auto_1fr_auto] items-start gap-5 border-b py-5">
+              <li key={i} className="group grid grid-cols-[auto_1fr_auto] items-start gap-5 panel p-5">
                 <Award size={18} strokeWidth={1.5} className="mt-1 text-crimson" />
                 <div>
                   <p className="eyebrow mb-1">{a.type}</p>
@@ -279,15 +306,15 @@ function Contact() {
   ];
   return (
     <Section id="contact" index="06" title="Get in touch" kicker="Open to conversations about technology, learning opportunities and collaboration.">
-      <div className="grid gap-4 md:grid-cols-3">
-        {rows.map((r) => {
+      <div className="grid gap-4 md:grid-cols-2 max-w-3xl">
+        {rows.filter((r) => r.label !== "LinkedIn" || r.value).map((r) => {
           const inner = (<>
             <div className="flex items-center justify-between text-crimson">{r.icon}<ArrowUpRight size={16} className="text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" /></div>
             <p className="mt-10 eyebrow">{r.label}</p>
             <p className="mt-1 truncate text-foreground">{r.value || <span className="text-muted-foreground">Not added yet</span>}</p>
           </>);
           return r.href
-            ? <a key={r.label} href={r.href} target={r.label === "Email" ? undefined : "_blank"} rel="noreferrer" className="reveal panel group p-6 hover:-translate-y-1">{inner}</a>
+            ? <a key={r.label} href={r.href} target={r.label === "Email" ? undefined : "_blank"} rel="noreferrer" className="reveal panel group p-6 hover:-translate-y-1.5">{inner}</a>
             : <div key={r.label} className="reveal panel group p-6 opacity-70">{inner}</div>;
         })}
       </div>
@@ -295,18 +322,33 @@ function Contact() {
   );
 }
 
-export function Portfolio() {
+export function Shell({ children }: { children: ReactNode }) {
   useReveal();
   return (
     <div className="relative min-h-screen overflow-x-hidden">
       <Nav />
-      <main>
-        <Hero /><About /><Certifications /><Projects /><Skills /><Education /><Contact />
-      </main>
+      <main>{children}</main>
       <footer className="mx-auto flex max-w-6xl flex-col justify-between gap-3 border-t px-6 py-10 text-sm text-muted-foreground sm:flex-row">
         <span>© {new Date().getFullYear()} Dylan Davies</span>
-        <a href="#home" className="inline-flex items-center gap-1 hover:text-foreground">Back to top <ArrowDown size={14} className="rotate-180" /></a>
+        <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="inline-flex items-center gap-1 hover:text-foreground">Back to top <ArrowDown size={14} className="rotate-180" /></button>
       </footer>
+    </div>
+  );
+}
+
+export function Portfolio() {
+  return <Shell><Hero /><About /><Certifications preview /><Projects preview /><Education /><Contact /></Shell>;
+}
+
+export function SubPageHero({ title, text }: { title: string; text: string }) {
+  return (
+    <div className="relative isolate overflow-hidden pt-32 pb-4">
+      <div className="absolute inset-0 -z-10 overflow-hidden opacity-60"><div className="hero-aura" /></div>
+      <div className="mx-auto max-w-6xl px-6">
+        <Link to="/" className="eyebrow hover:text-foreground">← Back home</Link>
+        <h1 className="mt-6 font-display text-5xl md:text-7xl">{title}</h1>
+        <p className="mt-4 max-w-xl text-muted-foreground">{text}</p>
+      </div>
     </div>
   );
 }
