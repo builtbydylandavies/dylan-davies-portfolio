@@ -107,7 +107,7 @@ function Hero() {
         <p className="eyebrow reveal is-visible mb-8 flex items-center gap-3"><span className="h-px w-10 bg-crimson" /> Personal portfolio · {profile.location}</p>
         <h1 className="font-mono text-sm tracking-[0.5em] text-foreground/80 mb-6">DYLAN DAVIES</h1>
         <p className="font-display text-5xl leading-[1.02] sm:text-7xl md:text-8xl max-w-4xl">
-          Exploring technology.<br /><em className="text-gradient">Building what's next.</em>
+          Exploring technology.<br /><em className="text-gradient">Creating what's next.</em>
         </p>
         <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">{profile.intro}</p>
         <div className="mt-10 flex flex-wrap gap-3">
