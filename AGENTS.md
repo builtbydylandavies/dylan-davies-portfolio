@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep GitHub Pages exports opt-in through `GITHUB_PAGES=true`, with Nitro disabled and all content routes prerendered; normal Lovable publishing must retain its Worker target.
+- Use Vite's `BASE_URL` for router and public asset paths; GitHub repository sites live under a subpath supplied by the Pages workflow.
+- Maintain the static route list in `scripts/pages-config.mjs` and verify each exported HTML file before deployment; missing pages must fail publishing.

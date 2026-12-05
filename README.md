@@ -27,3 +27,15 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Automatic GitHub Pages publishing
+
+1. Connect this project to GitHub in Lovable's Project settings → Git.
+2. In the new GitHub repository, open **Settings → Pages** and select **GitHub Actions** under **Source**.
+3. Open **Actions → Publish portfolio to GitHub Pages → Run workflow** for the first deployment. Later pushes to the repository's default branch publish automatically.
+
+The workflow tests the routing, exports all four pages to static HTML, verifies the export, and publishes only `dist/client`. GitHub supplies the correct address prefix automatically, including repository sites and root/custom-domain sites. Refreshing `/certifications/`, `/projects/`, and `/skills/` works without a server.
+
+GitHub Pages may require a public repository or an eligible paid GitHub plan for a private repository. If Pages is unavailable, check the repository's visibility and your GitHub plan.
+
+GitHub Pages and Lovable publishing are independent: this workflow updates the GitHub Pages address, not the published Lovable address. No private keys or external services are required.
