@@ -21,7 +21,7 @@ export const profile = {
 export const contact = {
   email: "dylanmatthewdavies@gmail.com",
   github: "https://github.com/builtbydylandavies",
-  linkedin: "", // optional — add when ready; hidden while empty
+  linkedin: "https://www.linkedin.com/in/dylan-davies-274650454/",
 };
 
 export type Certification = {

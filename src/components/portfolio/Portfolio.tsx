@@ -327,9 +327,9 @@ function Contact() {
         {links.length > 0 && (
           <div className="mt-12 flex flex-wrap gap-6 border-t pt-8">
             {links.map((l) => (
-              <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 text-muted-foreground hover:text-foreground">
-                <span className="grid h-11 w-11 place-items-center rounded-full border glass group-hover:border-crimson/60 group-hover:text-crimson">{l.icon}</span>
-                <span><span className="block eyebrow">{l.label}</span><span className="text-sm">{l.href.replace(/^https?:\/\//, "")}</span></span>
+              <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-full border border-crimson/35 glass text-crimson group-hover:border-crimson/70 group-hover:bg-crimson/10">{l.icon}</span>
+                <span><span className="block eyebrow">{l.label}</span><span className="text-sm text-muted-foreground">{l.href.replace(/^https?:\/\//, "")}</span></span>
               </a>
             ))}
           </div>
