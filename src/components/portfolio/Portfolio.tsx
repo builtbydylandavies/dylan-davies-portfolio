@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUpRight, Award, Github, Linkedin, Mail, Menu, X, FileText, ShieldCheck, FolderGit2, Copy, Check } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { profile, contact, certifications, projects, skills, achievements, type Project } from "@/content/portfolio";
+import { getCertificationSlug } from "@/content/certifications.mjs";
 
 type NavItem = { id: string; label: string; page?: "/certifications" | "/projects" | "/skills" };
 const NAV: NavItem[] = [
@@ -156,7 +157,7 @@ export function Certifications({ preview = false }: { preview?: boolean }) {
     <Section bare={!preview} id="certifications" index="02" title="Certifications" kicker="Credentials earned along the way. Entries marked as placeholders are not yet completed.">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((c, i) => (
-          <article key={i} className="reveal panel group flex flex-col p-6 hover:-translate-y-1.5">
+          <article key={getCertificationSlug(c, i)} className="reveal panel group flex flex-col p-6 hover:-translate-y-1.5">
             <div className="mb-8 flex items-start justify-between">
               <ShieldCheck className="text-crimson" size={22} strokeWidth={1.5} />
               {c.placeholder && <span className="placeholder-tag">Placeholder</span>}
@@ -167,8 +168,23 @@ export function Certifications({ preview = false }: { preview?: boolean }) {
             <div className="mt-6 flex items-center justify-between border-t pt-4 text-sm">
               <span className="font-mono text-xs text-muted-foreground">{c.date}</span>
               <div className="flex gap-4">
-                <LinkOrMuted href={c.certificateUrl} icon={<FileText size={14} />}>Certificate</LinkOrMuted>
-                <LinkOrMuted href={c.verifyUrl} icon={<ArrowUpRight size={14} />}>Verify</LinkOrMuted>
+                <Link
+                  to="/certificates/$slug"
+                  params={{ slug: getCertificationSlug(c, i) }}
+                  className="inline-flex items-center gap-1 text-foreground transition-colors hover:text-crimson"
+                >
+                  <FileText size={14} />Certificate
+                </Link>
+                {c.verificationUrl && (
+                  <a
+                    href={c.verificationUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-foreground transition-colors hover:text-crimson"
+                  >
+                    <ArrowUpRight size={14} />Verify
+                  </a>
+                )}
               </div>
             </div>
           </article>

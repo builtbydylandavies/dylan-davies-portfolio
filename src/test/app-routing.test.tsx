@@ -15,19 +15,33 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
-  it.each(["/", "/certifications", "/projects", "/skills"])(
-    "matches %s under a GitHub repository address",
-    (path) => {
-      const router = createRouter({
-        routeTree,
-        basepath: "/portfolio/",
-        history: createMemoryHistory({ initialEntries: [`/portfolio${path}`] }),
-        context: { queryClient: new QueryClient() },
-      });
-      expect(router.state.location.pathname).toBe(path);
-      const matches = router.matchRoutes(router.state.location.pathname);
-      expect(matches.at(-1)?.routeId).toBe(path);
-      expect(router.buildLocation({ to: path }).publicHref).toBe(`/portfolio${path}`);
+  it.each([
+    { path: "/", routeId: "/" },
+    { path: "/certifications", routeId: "/certifications" },
+    { path: "/certificates/ai-foundations", routeId: "/certificates/$slug" },
+    {
+      path: "/certificates/certification-placeholder-1",
+      routeId: "/certificates/$slug",
     },
-  );
+    { path: "/projects", routeId: "/projects" },
+    { path: "/skills", routeId: "/skills" },
+  ])("matches $path under a GitHub repository address", ({ path, routeId }) => {
+    const router = createRouter({
+      routeTree,
+      basepath: "/portfolio/",
+      history: createMemoryHistory({ initialEntries: [`/portfolio${path}`] }),
+      context: { queryClient: new QueryClient() },
+    });
+    expect(router.state.location.pathname).toBe(path);
+    const matches = router.matchRoutes(router.state.location.pathname);
+    expect(matches.at(-1)?.routeId).toBe(routeId);
+    const location =
+      routeId === "/certificates/$slug"
+        ? router.buildLocation({
+            to: routeId,
+            params: { slug: path.split("/").at(-1)! },
+          })
+        : router.buildLocation({ to: path });
+    expect(location.publicHref).toBe(`/portfolio${path}`);
+  });
 });

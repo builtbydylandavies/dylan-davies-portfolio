@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CertificationsRouteImport } from './routes/certifications'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as SkillsRouteImport } from './routes/skills'
+import { Route as CertificatesSlugRouteImport } from './routes/certificates/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const SkillsRoute = SkillsRouteImport.update({
   path: '/skills',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CertificatesSlugRoute = CertificatesSlugRouteImport.update({
+  id: '/certificates/$slug',
+  path: '/certificates/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/certifications': typeof CertificationsRoute
   '/projects': typeof ProjectsRoute
   '/skills': typeof SkillsRoute
+  '/certificates/$slug': typeof CertificatesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/certifications': typeof CertificationsRoute
   '/projects': typeof ProjectsRoute
   '/skills': typeof SkillsRoute
+  '/certificates/$slug': typeof CertificatesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,21 @@ export interface FileRoutesById {
   '/certifications': typeof CertificationsRoute
   '/projects': typeof ProjectsRoute
   '/skills': typeof SkillsRoute
+  '/certificates/$slug': typeof CertificatesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/certifications' | '/projects' | '/skills'
+  fullPaths:
+    '/' | '/certifications' | '/projects' | '/skills' | '/certificates/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/certifications' | '/projects' | '/skills'
-  id: '__root__' | '/' | '/certifications' | '/projects' | '/skills'
+  to: '/' | '/certifications' | '/projects' | '/skills' | '/certificates/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/certifications'
+    | '/projects'
+    | '/skills'
+    | '/certificates/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +83,7 @@ export interface RootRouteChildren {
   CertificationsRoute: typeof CertificationsRoute
   ProjectsRoute: typeof ProjectsRoute
   SkillsRoute: typeof SkillsRoute
+  CertificatesSlugRoute: typeof CertificatesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +116,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SkillsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/certificates/$slug': {
+      id: '/certificates/$slug'
+      path: '/certificates/$slug'
+      fullPath: '/certificates/$slug'
+      preLoaderRoute: typeof CertificatesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +131,7 @@ const rootRouteChildren: RootRouteChildren = {
   CertificationsRoute: CertificationsRoute,
   ProjectsRoute: ProjectsRoute,
   SkillsRoute: SkillsRoute,
+  CertificatesSlugRoute: CertificatesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

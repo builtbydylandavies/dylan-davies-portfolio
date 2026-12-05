@@ -1,7 +1,9 @@
 // ─────────────────────────────────────────────────────────────
-// Edit this file to update everything shown on the portfolio.
-// Set `placeholder: false` once an entry is real.
+// Edit profile, contact, projects, and other portfolio content here.
+// Certification records live in certifications.mjs and are re-exported below.
 // ─────────────────────────────────────────────────────────────
+
+import { certifications } from "./certifications.mjs";
 
 export const profile = {
   name: "Dylan Davies",
@@ -24,15 +26,8 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/dylan-davies-274650454/",
 };
 
-export type Certification = {
-  name: string; issuer: string; date: string; description: string;
-  certificateUrl?: string; verifyUrl?: string; placeholder?: boolean;
-};
-export const certifications: Certification[] = [
-  { name: "Certification name", issuer: "Issuing organisation", date: "Completion date", description: "A short description of what this certification covers.", placeholder: true },
-  { name: "Certification name", issuer: "Issuing organisation", date: "Completion date", description: "A short description of what this certification covers.", placeholder: true },
-  { name: "Certification name", issuer: "Issuing organisation", date: "Completion date", description: "A short description of what this certification covers.", placeholder: true },
-];
+export { certifications };
+export type { Certification } from "./certifications.mjs";
 
 export type Project = {
   slug: string; name: string; summary: string; details: string; tech: string[];
