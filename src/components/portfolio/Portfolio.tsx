@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowDown, ArrowUpRight, Award, Github, Linkedin, Mail, Menu, X, FileText, ShieldCheck, FolderGit2 } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Award, Github, Linkedin, Mail, Menu, X, FileText, ShieldCheck, FolderGit2, Copy, Check } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { profile, contact, certifications, projects, skills, achievements, type Project } from "@/content/portfolio";
 
@@ -299,26 +299,43 @@ function Education() {
 }
 
 function Contact() {
-  const rows = [
-    { label: "Email", icon: <Mail size={18} />, href: contact.email ? `mailto:${contact.email}` : "", value: contact.email },
-    { label: "GitHub", icon: <Github size={18} />, href: contact.github, value: contact.github.replace(/^https?:\/\//, "") },
-    { label: "LinkedIn", icon: <Linkedin size={18} />, href: contact.linkedin, value: contact.linkedin.replace(/^https?:\/\//, "") },
-  ];
+  const [copied, setCopied] = useState(false);
+  const copy = async () => { try { await navigator.clipboard.writeText(contact.email); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* ignore */ } };
+  const links = [
+    { label: "GitHub", icon: <Github size={18} />, href: contact.github },
+    { label: "LinkedIn", icon: <Linkedin size={18} />, href: contact.linkedin },
+  ].filter((l) => l.href);
   return (
-    <Section id="contact" index="06" title="Get in touch" kicker="Open to conversations about technology, learning opportunities and collaboration.">
-      <div className="grid gap-4 md:grid-cols-2 max-w-3xl">
-        {rows.filter((r) => r.label !== "LinkedIn" || r.value).map((r) => {
-          const inner = (<>
-            <div className="flex items-center justify-between text-crimson">{r.icon}<ArrowUpRight size={16} className="text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" /></div>
-            <p className="mt-10 eyebrow">{r.label}</p>
-            <p className="mt-1 truncate text-foreground">{r.value || <span className="text-muted-foreground">Not added yet</span>}</p>
-          </>);
-          return r.href
-            ? <a key={r.label} href={r.href} target={r.label === "Email" ? undefined : "_blank"} rel="noreferrer" className="reveal panel group p-6 hover:-translate-y-1.5">{inner}</a>
-            : <div key={r.label} className="reveal panel group p-6 opacity-70">{inner}</div>;
-        })}
+    <section id="contact" className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+      <div className="reveal panel relative isolate overflow-hidden px-8 py-16 md:px-16 md:py-24">
+        <div className="absolute inset-0 -z-10 overflow-hidden opacity-70"><div className="hero-aura" /></div>
+        <div className="absolute inset-0 -z-10 grid-lines opacity-40" />
+        <p className="eyebrow mb-6 flex items-center gap-3"><span className="text-crimson">06</span><span className="h-px w-10 bg-crimson" /> Contact</p>
+        <h2 className="font-display text-5xl leading-[1.02] md:text-7xl max-w-3xl">Let's <em className="text-gradient">talk technology.</em></h2>
+        <p className="mt-6 max-w-lg text-muted-foreground">Open to conversations about technology, learning opportunities and collaboration.</p>
+        {contact.email && (
+          <div className="mt-12 flex flex-wrap items-center gap-3">
+            <a href={`mailto:${contact.email}`} className="group inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-primary-foreground shadow-lg shadow-primary/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/35">
+              <Mail size={18} /><span className="font-medium">{contact.email}</span>
+              <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+            <button onClick={copy} className="inline-flex items-center gap-2 rounded-full border px-5 py-4 text-sm glass hover:border-crimson/60">
+              {copied ? <Check size={16} className="text-crimson" /> : <Copy size={16} />}{copied ? "Copied" : "Copy email"}
+            </button>
+          </div>
+        )}
+        {links.length > 0 && (
+          <div className="mt-12 flex flex-wrap gap-6 border-t pt-8">
+            {links.map((l) => (
+              <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 text-muted-foreground hover:text-foreground">
+                <span className="grid h-11 w-11 place-items-center rounded-full border glass group-hover:border-crimson/60 group-hover:text-crimson">{l.icon}</span>
+                <span><span className="block eyebrow">{l.label}</span><span className="text-sm">{l.href.replace(/^https?:\/\//, "")}</span></span>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
-    </Section>
+    </section>
   );
 }
 

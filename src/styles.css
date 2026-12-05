@@ -73,6 +73,8 @@
 }
 
 @theme inline {
+  --default-transition-duration: 900ms;
+  --default-transition-timing-function: cubic-bezier(.16,1,.3,1);
   --font-display: "Instrument Serif", Georgia, serif;
   --font-sans: "Manrope", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -83,7 +85,7 @@
 
 :root {
   --radius: 0.75rem;
-  --ease-soft: cubic-bezier(.22,.61,.36,1);
+  --ease-soft: cubic-bezier(.16,1,.3,1);
   --background: oklch(0.17 0.007 285);
   --foreground: oklch(0.925 0.007 285);
   --surface: oklch(0.215 0.01 285);
@@ -127,7 +129,7 @@
   border: 1px solid color-mix(in oklab, var(--foreground) 7%, transparent);
   border-radius: 1rem;
   box-shadow: 0 1px 0 0 color-mix(in oklab, white 6%, transparent) inset, 0 20px 50px -24px oklch(0 0 0 / 70%), 0 2px 8px -2px oklch(0 0 0 / 40%);
-  transition: border-color .8s var(--ease-soft), transform .8s var(--ease-soft), box-shadow .8s var(--ease-soft), background .8s var(--ease-soft);
+  transition: border-color 1.1s var(--ease-soft), transform 1.1s var(--ease-soft), box-shadow 1.1s var(--ease-soft), background 1.1s var(--ease-soft);
   &:hover {
     border-color: color-mix(in oklab, var(--crimson) 35%, transparent);
     box-shadow: 0 1px 0 0 color-mix(in oklab, white 8%, transparent) inset, 0 30px 60px -24px color-mix(in oklab, var(--crimson) 28%, oklch(0 0 0 / 70%)), 0 2px 8px -2px oklch(0 0 0 / 40%);
@@ -174,11 +176,17 @@
 @media (prefers-reduced-motion: reduce) { .hero-aura, .animate-scrollcue { animation: none; } .reveal { opacity: 1; transform: none; } }
 
 @layer base {
-  a, button { transition-property: color, background-color, border-color, opacity, transform, box-shadow; transition-duration: .6s; transition-timing-function: var(--ease-soft); }
-  svg { transition: transform .6s var(--ease-soft), color .6s var(--ease-soft); }
+  a, button { transition-property: color, background-color, border-color, opacity, transform, box-shadow; transition-duration: .9s; transition-timing-function: var(--ease-soft); }
+  svg { transition: transform .9s var(--ease-soft), color .9s var(--ease-soft); }
 }
 @utility chip {
   border: 1px solid color-mix(in oklab, var(--foreground) 9%, transparent);
   background: color-mix(in oklab, var(--foreground) 4%, transparent);
   border-radius: 999px; padding: .3rem .8rem;
 }
+
+::view-transition-old(root) { animation: vt-out .45s cubic-bezier(.4,0,.2,1) both; }
+::view-transition-new(root) { animation: vt-in .7s cubic-bezier(.16,1,.3,1) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); filter: blur(4px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
