@@ -13,6 +13,15 @@ export const certifications = [
     verificationUrl: "https://oaiacademy.credential.net/58293414-7e15-430c-a67a-e1cdb6fb6445",
   },
   {
+    slug: "introduction-to-generative-ai",
+    name: "Introduction to Generative AI",
+    issuer: "Google Skills",
+    date: "7 December 2026",
+    description:
+      "Google Skills course covering the fundamentals of generative AI, including large language models, prompt engineering and responsible AI practices.",
+    image: "/certificates/generative-ai.png",
+  },
+  {
     slug: "certification-placeholder-1",
     name: "Certification name",
     issuer: "Issuing organisation",

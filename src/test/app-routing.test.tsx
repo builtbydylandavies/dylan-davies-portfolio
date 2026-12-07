@@ -19,6 +19,7 @@ describe("App routing", () => {
     { path: "/", routeId: "/" },
     { path: "/certifications", routeId: "/certifications" },
     { path: "/certificates/ai-foundations", routeId: "/certificates/$slug" },
+    { path: "/certificates/introduction-to-generative-ai", routeId: "/certificates/$slug" },
     {
       path: "/certificates/certification-placeholder-1",
       routeId: "/certificates/$slug",

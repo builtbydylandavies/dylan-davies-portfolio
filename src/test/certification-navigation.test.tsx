@@ -58,7 +58,8 @@ describe("Certification links", () => {
 
     fireEvent.click(screen.getByRole("link", { name: "All certifications" }));
     await waitFor(() => expect(router.state.location.pathname).toBe("/certifications"));
-    fireEvent.click(screen.getAllByRole("link", { name: "Certificate" })[1]!);
+    // Click the third certificate (first placeholder) since index 1 is now the Google certificate
+    fireEvent.click(screen.getAllByRole("link", { name: "Certificate" })[2]!);
     await waitFor(() =>
       expect(router.state.location.pathname).toBe("/certificates/certification-placeholder-1"),
     );
