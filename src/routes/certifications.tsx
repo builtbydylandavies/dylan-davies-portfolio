@@ -5,9 +5,15 @@ export const Route = createFileRoute("/certifications")({
   head: () => ({
     meta: [
       { title: "Certifications — Dylan Davies" },
-      { name: "description", content: "Every certification Dylan Davies has earned or is working towards." },
+      {
+        name: "description",
+        content: "Every certification Dylan Davies has earned or is working towards.",
+      },
       { property: "og:title", content: "Certifications — Dylan Davies" },
-      { property: "og:description", content: "Every certification Dylan Davies has earned or is working towards." },
+      {
+        property: "og:description",
+        content: "Every certification Dylan Davies has earned or is working towards.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -18,7 +24,10 @@ export const Route = createFileRoute("/certifications")({
 function Page() {
   return (
     <Shell>
-      <SubPageHero title="Certifications" text="Every certification Dylan Davies has earned or is working towards." />
+      <SubPageHero
+        title="Certifications"
+        text="Every certification Dylan Davies has earned or is working towards."
+      />
       <Certifications />
     </Shell>
   );

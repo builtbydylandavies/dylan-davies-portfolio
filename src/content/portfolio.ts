@@ -17,7 +17,12 @@ export const profile = {
     "I'm a Grade 11 student at Bishops Diocesan College in Cape Town, South Africa, with a curiosity for how technology works — and how it can be built better.",
     "I'm using this space to document my learning in a structured, honest way: the courses I complete, the projects I build and the skills I develop over time.",
   ],
-  interests: ["Artificial intelligence", "Cybersecurity", "Software development & programming", "Technology & innovation"],
+  interests: [
+    "Artificial intelligence",
+    "Cybersecurity",
+    "Software development & programming",
+    "Technology & innovation",
+  ],
 };
 
 export const contact = {
@@ -29,12 +34,36 @@ export { certifications };
 export type { Certification } from "./certifications.mjs";
 
 export type Project = {
-  slug: string; name: string; summary: string; details: string; tech: string[];
-  status: "Planned" | "In progress" | "Completed"; image?: string; github?: string; demo?: string; placeholder?: boolean;
+  slug: string;
+  name: string;
+  summary: string;
+  details: string;
+  tech: string[];
+  status: "Planned" | "In progress" | "Completed";
+  image?: string;
+  github?: string;
+  demo?: string;
+  placeholder?: boolean;
 };
 export const projects: Project[] = [
-  { slug: "project-01", name: "Project 01", summary: "Project description to be added.", details: "Describe the problem, your approach, what you learned and what's next.", tech: ["Technology"], status: "Planned", placeholder: true },
-  { slug: "project-02", name: "Project 02", summary: "Project description to be added.", details: "Describe the problem, your approach, what you learned and what's next.", tech: ["Technology"], status: "Planned", placeholder: true },
+  {
+    slug: "project-01",
+    name: "Project 01",
+    summary: "Project description to be added.",
+    details: "Describe the problem, your approach, what you learned and what's next.",
+    tech: ["Technology"],
+    status: "Planned",
+    placeholder: true,
+  },
+  {
+    slug: "project-02",
+    name: "Project 02",
+    summary: "Project description to be added.",
+    details: "Describe the problem, your approach, what you learned and what's next.",
+    tech: ["Technology"],
+    status: "Planned",
+    placeholder: true,
+  },
 ];
 
 // Add skills as plain names — no proficiency levels.
@@ -45,8 +74,32 @@ export const skills: { category: string; items: string[] }[] = [
   { category: "Other technical skills", items: [] },
 ];
 
-export const achievements: { title: string; type: string; year: string; description: string; placeholder?: boolean }[] = [
-  { title: "Achievement title", type: "Academic", year: "Year", description: "Details to be added.", placeholder: true },
-  { title: "Achievement title", type: "Competition", year: "Year", description: "Details to be added.", placeholder: true },
-  { title: "Achievement title", type: "Award", year: "Year", description: "Details to be added.", placeholder: true },
+export const achievements: {
+  title: string;
+  type: string;
+  year: string;
+  description: string;
+  placeholder?: boolean;
+}[] = [
+  {
+    title: "Achievement title",
+    type: "Academic",
+    year: "Year",
+    description: "Details to be added.",
+    placeholder: true,
+  },
+  {
+    title: "Achievement title",
+    type: "Competition",
+    year: "Year",
+    description: "Details to be added.",
+    placeholder: true,
+  },
+  {
+    title: "Achievement title",
+    type: "Award",
+    year: "Year",
+    description: "Details to be added.",
+    placeholder: true,
+  },
 ];

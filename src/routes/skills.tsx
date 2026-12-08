@@ -5,9 +5,15 @@ export const Route = createFileRoute("/skills")({
   head: () => ({
     meta: [
       { title: "Skills — Dylan Davies" },
-      { name: "description", content: "Technical skills across programming, AI and cybersecurity." },
+      {
+        name: "description",
+        content: "Technical skills across programming, AI and cybersecurity.",
+      },
       { property: "og:title", content: "Skills — Dylan Davies" },
-      { property: "og:description", content: "Technical skills across programming, AI and cybersecurity." },
+      {
+        property: "og:description",
+        content: "Technical skills across programming, AI and cybersecurity.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -18,7 +24,10 @@ export const Route = createFileRoute("/skills")({
 function Page() {
   return (
     <Shell>
-      <SubPageHero title="Skills" text="Technical skills across programming, AI and cybersecurity." />
+      <SubPageHero
+        title="Skills"
+        text="Technical skills across programming, AI and cybersecurity."
+      />
       <Skills bare />
     </Shell>
   );

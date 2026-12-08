@@ -27,12 +27,16 @@ describe("Certification links", () => {
     await router.load();
     render(<RouterProvider router={router} />);
 
-    const verifyLink = screen.getByRole("link", { name: /Verify$/ });
-    expect(verifyLink).toHaveAttribute(
+    // Find the verify link for AI Foundations (OpenAI Academy)
+    const verifyLinks = screen.getAllByRole("link", { name: /Verify$/ });
+    const aiFoundationsVerifyLink = verifyLinks.find((link) =>
+      link.closest("article")?.querySelector("p.eyebrow")?.textContent?.includes("OpenAI Academy")
+    ) ?? verifyLinks[0];
+    expect(aiFoundationsVerifyLink).toHaveAttribute(
       "href",
       "https://oaiacademy.credential.net/58293414-7e15-430c-a67a-e1cdb6fb6445",
     );
-    expect(verifyLink).toHaveAttribute("target", "_blank");
+    expect(aiFoundationsVerifyLink).toHaveAttribute("target", "_blank");
 
     const certificateLinks = screen.getAllByRole("link", { name: "Certificate" });
     expect(certificateLinks[0]).toHaveAttribute("href", "/certificates/ai-foundations");
@@ -58,8 +62,14 @@ describe("Certification links", () => {
 
     fireEvent.click(screen.getByRole("link", { name: "All certifications" }));
     await waitFor(() => expect(router.state.location.pathname).toBe("/certifications"));
-    // Click the third certificate (first placeholder) since index 1 is now the Google certificate
-    fireEvent.click(screen.getAllByRole("link", { name: "Certificate" })[2]!);
+
+    // Navigate to full certifications page to test placeholder certificate
+    router.navigate({ to: "/certifications" });
+    await waitFor(() => expect(router.state.location.pathname).toBe("/certifications"));
+
+    // Click the fifth certificate (first placeholder) — certificates are now:
+    // 0: AI Foundations, 1: Generative AI, 2: LLM, 3: Confluent Kafka, 4: Placeholder 1
+    fireEvent.click(screen.getAllByRole("link", { name: "Certificate" })[4]!);
     await waitFor(() =>
       expect(router.state.location.pathname).toBe("/certificates/certification-placeholder-1"),
     );

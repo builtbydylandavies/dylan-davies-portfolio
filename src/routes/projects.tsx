@@ -7,7 +7,10 @@ export const Route = createFileRoute("/projects")({
       { title: "Projects — Dylan Davies" },
       { name: "description", content: "All of Dylan Davies' independent technology projects." },
       { property: "og:title", content: "Projects — Dylan Davies" },
-      { property: "og:description", content: "All of Dylan Davies' independent technology projects." },
+      {
+        property: "og:description",
+        content: "All of Dylan Davies' independent technology projects.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

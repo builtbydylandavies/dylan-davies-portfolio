@@ -37,4 +37,4 @@ The website is hosted using GitHub Pages. Changes pushed to the main repository 
 
 ---
 
-*Built and maintained by Dylan Davies.*
+_Built and maintained by Dylan Davies._

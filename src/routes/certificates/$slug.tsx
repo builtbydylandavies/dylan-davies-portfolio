@@ -47,6 +47,7 @@ function CertificatePage() {
       <SubPageHero
         title="Certificate details"
         text={`${certificate.name} issued by ${certificate.issuer}.`}
+        backLink="/#certifications"
       />
       <section className="mx-auto grid max-w-6xl gap-6 px-6 pb-24 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="reveal panel relative flex min-h-72 items-center justify-center overflow-hidden p-6 sm:min-h-96">
