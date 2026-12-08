@@ -1,4 +1,4 @@
-# Dylan Davies — Personal Portfolio
+# Dylan Davies - Personal Portfolio
 
 A personal portfolio website documenting my journey in technology, my developing skills, certifications and projects.
 
@@ -30,19 +30,6 @@ The portfolio is designed to evolve as I gain new skills, complete courses and b
 ## Live Website
 
 **[Visit My Portfolio](https://builtbydylandavies.github.io/dylan-davies-portfolio/)**
-
-## Development
-
-To run the project locally:
-
-```bash
-git clone https://github.com/builtbydylandavies/dylan-davies-portfolio.git
-cd dylan-davies-portfolio
-npm install
-npm run dev
-```
-
-The local development server will provide a URL, usually `http://localhost:8080/`.
 
 ## Deployment
 
